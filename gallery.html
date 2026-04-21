@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Bossard Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0e0e0e; --cream: #f5f0e8; --accent: #c8451a; --muted: #6b6560; --border: #d9d4cc;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 2rem; background: var(--cream); border-bottom: 1px solid var(--border); z-index: 100;
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 300; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .page-header { padding: 9rem 2rem 3rem; max-width: 900px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+    .tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1.5rem; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+    .gallery-section { margin-bottom: 4rem; }
+    .gallery-section h2 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 2rem; letter-spacing: -0.02em; }
+
+    /* Image Gallery Grid */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    figure {
+      background: white;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .img-placeholder .icon { font-size: 2rem; opacity: 0.4; }
+    /* Use actual images if you add them; replace src with your image paths */
+    figure img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    figcaption {
+      padding: 1rem 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+    figcaption strong { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; display: block; margin-bottom: 0.3rem; }
+    figcaption span { font-size: 0.8rem; color: var(--muted); font-weight: 300; }
+
+    /* Video Section */
+    .video-section { margin-top: 3rem; }
+    .video-section h2 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+    .video-wrapper {
+      border: 1px solid var(--border);
+      background: white;
+      overflow: hidden;
+    }
+    .video-wrapper object,
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+    }
+    .video-wrapper video { max-height: 400px; background: #000; }
+    .video-caption {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .video-caption strong { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; display: block; margin-bottom: 0.3rem; }
+    .video-caption span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Fallback placeholder for video */
+    .video-placeholder {
+      width: 100%;
+      height: 300px;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--cream);
+    }
+    .video-placeholder .play-icon { font-size: 3rem; opacity: 0.5; }
+    .video-placeholder p { font-size: 0.8rem; opacity: 0.5; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .img-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Bossard.</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="data.html">Results</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <span class="tag">— Media</span>
+    <h1>Gallery</h1>
+  </div>
+
+  <main>
+
+    <!-- Image Gallery: at least 3 figures with figcaptions -->
+    <section class="gallery-section">
+      <h2>Creative Projects</h2>
+      <div class="img-grid">
+
+        <!-- Image 1: Replace src with your actual image file in /images/ folder -->
+        <figure>
+          <img src="images/bonephansi-vo.jpg"
+               alt="Bossard recording a voice-over demo in a home studio setup with a USB condenser microphone and Audacity open on screen"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder" style="display:none; background:#f0ebe3;">
+            <span class="icon">🎙️</span>
+            <span>Add: images/bonephansi-vo.jpg</span>
+          </div>
+          <figcaption>
+            <strong>Bonephansi VO Ice — Studio Session</strong>
+            <span>Recording commercial voice-over demos for the East African advertising market using Audacity on Ubuntu.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Image 2 -->
+        <figure>
+          <img src="images/duck-chimney.jpg"
+               alt="The Duck Chimney brand identity design showing logo, color palette, and restaurant branding for an East African flame-grilled street food restaurant"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder" style="display:none; background:#f0ebe3;">
+            <span class="icon">🦆</span>
+            <span>Add: images/duck-chimney.jpg</span>
+          </div>
+          <figcaption>
+            <strong>The Duck Chimney — Brand Identity</strong>
+            <span>Complete brand design for a flame-grilled East African street food restaurant with Uganda and Tanzania locations.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Image 3 -->
+        <figure>
+          <img src="images/raha-perfume.jpg"
+               alt="Raha Perfume campaign visual showing a cinematic dark background with a luxury fragrance bottle and the tagline Wear the Moment"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder" style="display:none; background:#f0ebe3;">
+            <span class="icon">🌹</span>
+            <span>Add: images/raha-perfume.jpg</span>
+          </div>
+          <figcaption>
+            <strong>Raha Perfume — "Wear the Moment"</strong>
+            <span>Cinematic luxury fragrance campaign combining voice-over, HTML animation, and visual brand direction.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Image 4 -->
+        <figure>
+          <img src="images/music-production.jpg"
+               alt="Music production workspace showing LMMS beat-making software open on a laptop with audio equipment"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder" style="display:none; background:#f0ebe3;">
+            <span class="icon">🎵</span>
+            <span>Add: images/music-production.jpg</span>
+          </div>
+          <figcaption>
+            <strong>Music Production — Studio 40sense</strong>
+            <span>Blending East African sounds with modern production using LMMS and Audacity for original beat creation.</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- Video Section with <object> embed -->
+    <section class="video-section">
+      <h2>Featured Media</h2>
+      <div class="video-wrapper">
+
+        <!--
+          To add your video:
+          Option A — use <video> tag for mp4 files in your /videos/ folder:
+            <video controls>
+              <source src="videos/demo-reel.mp4" type="video/mp4">
+            </video>
+
+          Option B — use <object> for embedded media (shown below)
+          Replace the data attribute with your video file or YouTube embed URL
+        -->
+
+        <object
+          data="videos/demo-reel.mp4"
+          type="video/mp4"
+          width="100%"
+          height="360"
+          aria-label="Bossard voice-over demo reel video showing commercial advertising samples">
+
+          <!-- Fallback: HTML5 video tag -->
+          <video controls aria-label="Bossard voice-over and music production demo reel">
+            <source src="videos/demo-reel.mp4" type="video/mp4">
+            <!-- Final fallback placeholder if no video file is present -->
+            <div class="video-placeholder">
+              <span class="play-icon">▶</span>
+              <p>Add video: videos/demo-reel.mp4</p>
+            </div>
+          </video>
+
+        </object>
+
+        <div class="video-caption">
+          <strong>Bonephansi VO Ice — Demo Reel 2026</strong>
+          <span>A showcase of commercial voice-over samples recorded for East African advertising and media productions. All audio recorded and edited in Audacity on Ubuntu.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bossard · Bonephansi VO Ice · MUST BIT/116/PS</p>
+  </footer>
+
+</body>
+</html>
