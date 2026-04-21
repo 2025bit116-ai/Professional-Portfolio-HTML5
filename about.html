@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Bossard Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0e0e0e;
+      --cream: #f5f0e8;
+      --accent: #c8451a;
+      --muted: #6b6560;
+      --border: #d9d4cc;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 2rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 300; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .page-header {
+      padding: 9rem 2rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .tag { display: inline-block; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1.5rem; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; letter-spacing: -0.04em; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+    /* ORDERED LIST — career milestones */
+    .milestones-section { margin-bottom: 4rem; }
+    .milestones-section h2 {
+      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 2rem; letter-spacing: -0.02em;
+    }
+    ol.milestones { list-style: none; counter-reset: milestone; }
+    ol.milestones li {
+      counter-increment: milestone;
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    ol.milestones li::before {
+      content: counter(milestone, decimal-leading-zero);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--accent);
+      padding-top: 0.1rem;
+    }
+    .milestone-content h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .milestone-content p { font-size: 0.9rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
+    .milestone-year { font-size: 0.75rem; color: var(--accent); font-weight: 400; letter-spacing: 0.05em; }
+
+    /* DESCRIPTION LIST — technical terminology */
+    .terms-section { margin-top: 4rem; }
+    .terms-section h2 { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 2rem; letter-spacing: -0.02em; }
+    dl.terms { display: grid; gap: 0; }
+    dl.terms div {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.5rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    dl.terms dt { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; padding-top: 0.1rem; }
+    dl.terms dd { font-size: 0.9rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+
+    @media (max-width: 600px) {
+      dl.terms div { grid-template-columns: 1fr; gap: 0.3rem; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Bossard.</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="data.html">Results</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <span class="tag">— Bio</span>
+    <h1>About Me</h1>
+  </div>
+
+  <main>
+
+    <!-- ORDERED LIST: Career Milestones -->
+    <section class="milestones-section">
+      <h2>Career Milestones</h2>
+      <ol class="milestones">
+        <li>
+          <div></div>
+          <div class="milestone-content">
+            <span class="milestone-year">2025</span>
+            <h3>Enrolled at MUST — Bachelor of Information Technology</h3>
+            <p>Began the BIT program at Mbarara University of Science and Technology, Uganda. Student ID: 2025/BIT/116/PS, Group 6. Courses include Java OOP, Python Programming, Systems Analysis, and Web Development.</p>
+          </div>
+        </li>
+        <li>
+          <div></div>
+          <div class="milestone-content">
+            <span class="milestone-year">2025</span>
+            <h3>Launched Bonephansi VO Ice — Voice Over Brand</h3>
+            <p>Founded my commercial voice-over brand targeting advertisements and commercials. Recorded demo scripts, set up Audacity on Ubuntu for professional audio editing, and developed a signature vocal style for the East African market.</p>
+          </div>
+        </li>
+        <li>
+          <div></div>
+          <div class="milestone-content">
+            <span class="milestone-year">2025</span>
+            <h3>First Brand Identity Project — The Duck Chimney</h3>
+            <p>Designed a complete brand identity for a flame-grilled East African street food restaurant with locations in Uganda and Tanzania. Delivered both a standalone HTML site and a React/JSX version with full branding.</p>
+          </div>
+        </li>
+        <li>
+          <div></div>
+          <div class="milestone-content">
+            <span class="milestone-year">2026</span>
+            <h3>Raha Perfume Campaign — Bonephansi VO Ice</h3>
+            <p>Produced a cinematic HTML animation campaign for a luxury fragrance brand under the "Wear the Moment" concept. Combined voice-over, creative direction, and web design into a single deliverable.</p>
+          </div>
+        </li>
+        <li>
+          <div></div>
+          <div class="milestone-content">
+            <span class="milestone-year">2026</span>
+            <h3>Music Production — Studio Work Begins</h3>
+            <p>Began music production work blending East African sounds with modern production techniques. Explored tools including LMMS and Audacity for beat-making, sound design, and audio mastering on Ubuntu.</p>
+          </div>
+        </li>
+        <li>
+          <div></div>
+          <div class="milestone-content">
+            <span class="milestone-year">2026</span>
+            <h3>BIT1203 Web Portfolio — Professional HTML5 Deployment</h3>
+            <p>Built and deployed this 5-page semantic HTML5 portfolio as a course deliverable for Web Design and Development at MUST. Submitted via GitHub with full version control documentation.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- DESCRIPTION LIST: Technical Terminology -->
+    <section class="terms-section">
+      <h2>Technical Glossary</h2>
+      <dl class="terms">
+        <div>
+          <dt>HTML5 Semantics</dt>
+          <dd>The practice of using meaningful HTML tags like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;footer&gt;</code> to describe page structure rather than presentational layout.</dd>
+        </div>
+        <div>
+          <dt>OOP</dt>
+          <dd>Object-Oriented Programming — a paradigm organising code into classes and objects with properties and methods. Core concepts include inheritance, encapsulation, polymorphism, and abstraction. Applied in Java coursework at MUST.</dd>
+        </div>
+        <div>
+          <dt>Version Control (Git)</dt>
+          <dd>A system for tracking changes to files over time. Git allows developers to commit snapshots of code, create branches, and collaborate. GitHub hosts remote repositories for sharing and submission.</dd>
+        </div>
+        <div>
+          <dt>Audacity</dt>
+          <dd>A free, open-source digital audio workstation (DAW) used for recording and editing audio. Applied in voice-over production for noise reduction, EQ, compression, and normalization on Ubuntu Linux.</dd>
+        </div>
+        <div>
+          <dt>Responsive Design</dt>
+          <dd>A web design approach ensuring websites display correctly on all screen sizes using CSS techniques like media queries, flexible grids, and relative units. All pages in this portfolio are mobile-responsive.</dd>
+        </div>
+        <div>
+          <dt>SDLC</dt>
+          <dd>Systems Development Life Cycle — a structured process for planning, creating, testing, and deploying information systems. Studied in Systems Analysis and Design at MUST, including PERT/CPM project scheduling methods.</dd>
+        </div>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Bossard · Bonephansi VO Ice · MUST BIT/116/PS</p>
+  </footer>
+
+</body>
+</html>
